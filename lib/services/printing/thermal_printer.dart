@@ -1,4 +1,4 @@
-﻿// ignore_for_file: depend_on_referenced_packages
+// ignore_for_file: depend_on_referenced_packages
 
 import 'dart:async';
 import 'dart:developer';
@@ -310,14 +310,12 @@ class _ThermalPrintingState extends State<ThermalPrinting> {
       final img.Image? image = img.decodePng(await page.toPng());
 
       if (image != null) {
-        // Resize if needed, but 80mm at 203dpi is ~570-600px width.
-        // The generator usually handles width, but ensuring it fits is good.
-        // However, printing package rasterizes to the PDF page format size.
-        // We'll just pass the image to the generator.
-
-        // Convert to grayscale might be needed for some printers,
-        // but generator.image usually handles it (dithering).
-        bytes += generator.image(image);
+        // Ensure image does not exceed 80mm printable width (576 dots)
+        img.Image processedImage = image;
+        if (processedImage.width > 576) {
+          processedImage = img.copyResize(processedImage, width: 576);
+        }
+        bytes += generator.image(processedImage);
       }
     }
 

@@ -28,12 +28,18 @@ Future<Uint8List> generateReceipt({
 
   pdf.addPage(
     pw.Page(
-      pageFormat: PdfPageFormat.roll80,
+      pageFormat: const PdfPageFormat(
+        72 * PdfPageFormat.mm,
+        double.infinity,
+      ),
+      margin: const pw.EdgeInsets.only(left: 6, right: 10, top: 8, bottom: 8),
       theme: pw.ThemeData(
         defaultTextStyle: pw.TextStyle(
           font: arabicFont,
           fontNormal: arabicFont,
           fontBold: arabicFont,
+          fontSize: 9,
+          lineSpacing: 0,
         ),
       ),
       textDirection: l10n.languageCode == 'ar'
@@ -43,17 +49,17 @@ Future<Uint8List> generateReceipt({
         return pw.Column(
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
-            pw.Center(child: pw.Image(image, height: 80)),
+            pw.Center(child: pw.Image(image, height: 50)),
             pw.Center(
               child: pw.Text(
                 'Al-Ameed',
                 style: pw.TextStyle(
                   font: arabicFont,
                   fontWeight: pw.FontWeight.bold,
+                  fontSize: 11,
                 ),
               ),
             ),
-            pw.SizedBox(height: 5),
             pw.Text(l10n.invoiceNumber(invoice.id!)),
             pw.Text(
               '${l10n.customer}: $customer',
@@ -63,15 +69,19 @@ Future<Uint8List> generateReceipt({
               '${l10n.date}: ${formatDateTimeSmart(DateTime.now(), reference: DateTime(1990), use24Hour: true)}',
             ),
             pw.Text("${l10n.status}: ${invoice.status.replaceAll('_', " ")}"),
-            pw.Divider(height: 10),
+            pw.Divider(height: 4, thickness: 0.5),
             pw.TableHelper.fromTextArray(
-              headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+              border: null,
+              cellPadding: const pw.EdgeInsets.symmetric(horizontal: 2, vertical: 1.5),
+              headerPadding: const pw.EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+              headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8),
+              cellStyle: const pw.TextStyle(fontSize: 7.5),
               cellAlignment: pw.Alignment.topLeft,
               columnWidths: {
                 0: const pw.FlexColumnWidth(3),
-                1: const pw.FlexColumnWidth(1.5),
+                1: const pw.FlexColumnWidth(1.2),
                 2: const pw.FlexColumnWidth(1.5),
-                3: const pw.FlexColumnWidth(2),
+                3: const pw.FlexColumnWidth(1.8),
               },
               headers: [l10n.items, l10n.qty, l10n.price, l10n.total],
               data: invoice.items.map((e) {
@@ -86,15 +96,15 @@ Future<Uint8List> generateReceipt({
                 ];
               }).toList(),
             ),
-            pw.Divider(height: 10),
+            pw.Divider(height: 4, thickness: 0.5),
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
                 pw.Text(
                   '${l10n.subtotal}: ',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8),
                 ),
-                pw.Text(invoice.subtotal ?? "0.00"),
+                pw.Text(invoice.subtotal ?? "0.00", style: const pw.TextStyle(fontSize: 8)),
               ],
             ),
             pw.Row(
@@ -102,9 +112,9 @@ Future<Uint8List> generateReceipt({
               children: [
                 pw.Text(
                   '${l10n.discount}: ',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8),
                 ),
-                pw.Text(invoice.discount ?? "0.00"),
+                pw.Text(invoice.discount ?? "0.00", style: const pw.TextStyle(fontSize: 8)),
               ],
             ),
             pw.Row(
@@ -112,36 +122,36 @@ Future<Uint8List> generateReceipt({
               children: [
                 pw.Text(
                   '${l10n.tax}: ',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8),
                 ),
-                pw.Text(invoice.tax ?? "0.00"),
+                pw.Text(invoice.tax ?? "0.00", style: const pw.TextStyle(fontSize: 8)),
               ],
             ),
-            pw.Divider(height: 5),
+            pw.Divider(height: 3, thickness: 0.5),
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
                 pw.Text(
                   '${l10n.total}: ',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5),
                 ),
                 pw.Text(
                   invoice.total ?? "0.00",
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5),
                 ),
               ],
             ),
-            pw.Divider(height: 5),
+            pw.Divider(height: 3, thickness: 0.5),
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
                 pw.Text(
                   '${l10n.paid}: ',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5),
                 ),
                 pw.Text(
                   invoice.paid ?? "0.00",
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5),
                 ),
               ],
             ),
@@ -150,39 +160,39 @@ Future<Uint8List> generateReceipt({
               children: [
                 pw.Text(
                   '${l10n.remaining}: ',
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5),
                 ),
                 pw.Text(
                   "${invoice.remaining}",
-                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                  style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8.5),
                 ),
               ],
             ),
             if (invoice.notes != null && invoice.notes!.isNotEmpty)
-              pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [pw.Text('${l10n.notes}: ${invoice.notes}')],
-              ),
-            pw.Text('${l10n.user}: $userName'),
-            pw.SizedBox(height: 10),
+              pw.Text('${l10n.notes}: ${invoice.notes}', style: const pw.TextStyle(fontSize: 7.5)),
+            pw.Text('${l10n.user}: $userName', style: const pw.TextStyle(fontSize: 7.5)),
             if (invoice.returnBarcode != null &&
-                invoice.returnBarcode!.isNotEmpty)
+                invoice.returnBarcode!.isNotEmpty) ...[
+              pw.SizedBox(height: 6),
               pw.Center(
                 child: pw.BarcodeWidget(
                   barcode: pw.Barcode.code128(),
                   data: invoice.returnBarcode!,
-                  width: 150,
-                  height: 50,
+                  width: 165,
+                  height: 48,
+                  textStyle: const pw.TextStyle(fontSize: 8.5),
                 ),
               ),
-            pw.SizedBox(height: 10),
+              pw.SizedBox(height: 4),
+            ],
+            pw.SizedBox(height: 4),
             pw.Center(
               child: pw.Text(
                 'Thank you for your purchase!',
-                style: pw.TextStyle(font: arabicFont),
+                style: pw.TextStyle(font: arabicFont, fontSize: 8),
               ),
             ),
-            pw.SizedBox(height: 10),
+            pw.SizedBox(height: 6),
           ],
         );
       },

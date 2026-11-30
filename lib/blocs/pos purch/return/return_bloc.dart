@@ -27,7 +27,7 @@ class ReturnPurchBloc extends Bloc<ReturnPurchEvent, ReturnPurchState> {
   ) async {
     final service = _invoiceService.copy();
     service.endpoint =
-        "${AppUrls.saleInvoiceUrl}by-return-code/${event.returnCode}/";
+        "${AppUrls.purchaseInvoiceUrl}by-return-code/${event.returnCode}/";
     emit(ReturnLoading());
     try {
       final invoice = await service.fetchItem(null);

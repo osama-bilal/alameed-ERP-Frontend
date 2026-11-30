@@ -1,5 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:point_of_sales/controllers/provider/return_copy.dart';
 import '/blocs/internet/internet_connect_cubit.dart';
 import '/blocs/pos%20purch/p_os_bloc.dart';
 import '/blocs/pos%20purch/return/return_bloc.dart';
@@ -64,6 +65,7 @@ class _MainAppState extends State<MainApp> {
         ChangeNotifierProvider(create: (context) => ReturnProvider()),
         ChangeNotifierProvider(create: (context) => ThemeProvider()),
         ChangeNotifierProvider(create: (context) => LocaleProvider()),
+        ChangeNotifierProvider(create: (context) => ReturnPurchProvider()),
       ],
       child: MultiBlocProvider(
         providers: [
