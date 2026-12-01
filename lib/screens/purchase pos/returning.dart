@@ -89,7 +89,7 @@ class _ReturnPurchScreenState extends State<ReturnPurchScreen> {
                           }(),
                           invoiceId: originalItem.invoiceId,
                           quantity: context
-                              .watch<ReturnSaleProvider>()
+                              .watch<ReturnPurchaseProvider>()
                               .quantity,
                         ),
                         update: (item) {
